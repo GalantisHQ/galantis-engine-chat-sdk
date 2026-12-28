@@ -1,0 +1,72 @@
+{
+  "name": "@galantis/chat-sdk-adapter",
+  "version": "1.0.0",
+  "description": "Galantis Engine adapter for Chat SDK: your bot answers email and WhatsApp with one package and one key.",
+  "keywords": [
+    "chat-sdk",
+    "chat-adapter",
+    "chat",
+    "bot",
+    "ai-agent",
+    "email",
+    "whatsapp",
+    "galantis"
+  ],
+  "homepage": "https://github.com/GalantisHQ/chat-sdk-galantis#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GalantisHQ/chat-sdk-galantis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GalantisHQ/chat-sdk-galantis/issues",
+    "email": "support@galantis.com"
+  },
+  "license": "MIT",
+  "author": "Galantis <support@galantis.com> (https://www.galantis.com/engine)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "example": "npm run build && node examples/server.ts",
+    "live": "npm run build && node test/live.ts",
+    "prepublishOnly": "npm run check",
+    "typecheck": "npm run build && tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@chat-adapter/shared": "^4.49.0",
+    "hast-util-to-html": "^9.0.7",
+    "mdast-util-to-hast": "^13.2.2"
+  },
+  "peerDependencies": {
+    "chat": "^4.49.0"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "4.49.0",
+    "@chat-adapter/tests": "4.49.0",
+    "@types/node": "22.19.1",
+    "ajv": "8.21.0",
+    "chat": "4.49.0",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

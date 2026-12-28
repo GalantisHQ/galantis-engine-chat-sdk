@@ -1,0 +1,158 @@
+# @galantis/chat-sdk-adapter
+
+[![npm version](https://img.shields.io/npm/v/@galantis/chat-sdk-adapter)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter)
+[![npm downloads](https://img.shields.io/npm/dm/@galantis/chat-sdk-adapter)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter)
+
+[Galantis Engine](https://www.galantis.com/engine) adapter for [Chat SDK](https://chat-sdk.dev/docs). Your bot answers email and WhatsApp with one package and one key.
+
+## Installation
+
+```sh
+npm install @galantis/chat-sdk-adapter chat @chat-adapter/state-memory
+```
+
+## Usage
+
+```ts
+import { Chat } from 'chat'
+import { createMemoryState } from '@chat-adapter/state-memory'
+import { createGalantisAdapter } from '@galantis/chat-sdk-adapter'
+
+export const bot = new Chat({
+  userName: 'support',
+  adapters: { galantis: createGalantisAdapter() },
+  state: createMemoryState(),
+  concurrency: 'queue',
+})
+
+bot.onDirectMessage(async (thread, message) => {
+  await thread.post(`You wrote: ${message.text}`)
+})
+```
+
+Give your webhook to the bot. In Next.js that is `app/api/webhooks/galantis/route.ts`:
+
+```ts
+import { after } from 'next/server'
+import { bot } from '@/lib/bot'
+
+export const POST = (request: Request) =>
+  bot.webhooks.galantis(request, { waitUntil: (task) => after(() => task) })
+```
+
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `GALANTIS_API_KEY` | Yes, unless `apiKey` is passed | Your API key |
+| `GALANTIS_WEBHOOK_SECRET` | Yes, unless `webhookSecret` or `webhookVerifier` is passed | The secret of your webhook endpoint |
+| `GALANTIS_FROM` | No | Who your emails are from, such as `Your Shop <help@news.yourshop.com>` |
+
+## Configuration
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey` | `string` or a function | `GALANTIS_API_KEY` | Your API key |
+| `webhookSecret` | `string` or a function | `GALANTIS_WEBHOOK_SECRET` | The secret of your webhook endpoint |
+| `webhookVerifier` | `function` | none | Checks a webhook in place of the secret |
+| `from` | `string` | `GALANTIS_FROM`, else your default sender | Who your emails are from |
+| `replyTo` | `string` | The address the person wrote to | Where answers to your emails go |
+| `accept` | `function` | Takes all | Which messages your bot may read |
+| `userName` | `string` | `"bot"` | The name of your bot |
+| `baseUrl`, `fetch` | `string`, `function` | The API, the `fetch` of the runtime | For a test |
+
+A function is asked again for each call, so a key can be short-lived:
+
+```ts
+createGalantisAdapter({ apiKey: async () => vault.read('galantis') })
+```
+
+## Platform setup
+
+1. Make an API key with full access in the console of [Galantis Engine](https://www.galantis.com/engine). A key that can only send can't read who wrote. Make it for this bot alone: with a key that an AI app has used through our MCP server, each answer waits until an owner or admin of your project says yes.
+2. Make a webhook endpoint for the event `message.received`, with the address of your route. Its secret is `GALANTIS_WEBHOOK_SECRET`.
+3. In production, use a state adapter that lasts, such as Redis. The adapter keeps there which messages it had, and what an answer needs to stay in its thread.
+
+## Features
+
+| | Email | WhatsApp |
+| --- | --- | --- |
+| Markdown | HTML, with plain text beside it | Bold, italic, strikethrough and code of WhatsApp |
+| Cards | Their words, and buttons with an address as links | Their words, and buttons with an address as links |
+| Other buttons | Shown as bold words, nobody can press them | Shown as bold words, nobody can press them |
+| Menus, modals | No | No |
+| Streaming | Sent as one message at the end | Sent as one message at the end |
+| Files you send | Yes | No, an error says so |
+| Files you receive | Yes, `attachment.fetchData()` | No |
+| Long answers | One email | Cut into messages of at most 4,096 characters |
+| Edit, delete, reactions | No: `NotImplementedError` | No: `NotImplementedError` |
+| Typing indicator | Does nothing | Does nothing |
+| `fetchMessages` | Empty. Chat SDK keeps the thread in your state | Empty. Chat SDK keeps the thread in your state |
+
+A received reaction doesn't reach your bot.
+
+## One thread, one person
+
+- **Email**: an answer has the headers `In-Reply-To` and `References`, so mail programs keep it in the same conversation. Your bot gets the new words alone, without the old email under them.
+- **WhatsApp**: a thread is a phone number.
+- **Write first**: `const threadId = await galantis.openDM('ada@example.com')`, or a number such as `+31612345678`, and then `await galantis.postMessage(threadId, 'Your order is packed.')`. Here `galantis` is what `createGalantisAdapter()` gave. To get the answers to such an email, set `replyTo` to an address on your receiving host.
+
+If somebody else answers an email of the thread, he gets a thread of his own. He never gets an answer that was meant for the first person.
+
+## What your bot doesn't get
+
+An email a program wrote (`Auto-Submitted`), one marked as spam or for a virus, one that fails DMARC, and one that unsubscribes. No answer goes out, so two bots never keep writing to each other.
+
+An email without DMARC does come in. To take only senders whose domain is proven:
+
+```ts
+createGalantisAdapter({
+  accept: ({ channel, authentication }) => channel !== 'email' || authentication?.dmarc === 'pass',
+})
+```
+
+Received words are the words of a stranger. Give them to a model as data, and let your own code decide about money, addresses and passwords.
+
+## One message, one answer
+
+A webhook can come again. The adapter knows a message by its own ID for 90 days, and gives your bot each message once. Each post also has an idempotency key, made of the received message and the number of the post. If your state is lost, the same message still gives no second answer for 24 hours.
+
+When no clear answer comes from the API, the adapter makes the same call again with the same key, twice at most.
+
+## When a message isn't sent
+
+`thread.post` throws. `problemOf` gives the reason and what to do, in the words of Galantis Engine:
+
+```ts
+import { problemOf } from '@galantis/chat-sdk-adapter'
+
+try {
+  await thread.post(answer)
+} catch (error) {
+  const problem = problemOf(error)
+  if (!problem) throw error
+  console.error(problem.code, problem.reason, problem.fix)
+}
+```
+
+| `code` | What it means |
+| --- | --- |
+| `whatsapp_window_closed` | This person wrote more than 24 hours ago. WhatsApp then takes an approved template alone, which this adapter doesn't send |
+| `already_answered` | This message had an answer before, with other words. Nothing was sent now |
+| `no_answer` | It isn't known whether the message was sent (`sent` is `unknown`). Post the same words again: they go out once at most |
+
+After a refusal you can cure the cause and replay the event, ten minutes later or more: Chat SDK leaves out a message it saw in the last ten minutes.
+
+Any other code is the one of the API. The errors are the classes of Chat SDK, such as `AuthenticationError` and `AdapterRateLimitError` with its `retryAfter`.
+
+## Where it runs
+
+On Node.js 22.12 and later. The adapter checks a webhook with Web Crypto. Files need `Buffer`, and Chat SDK imports `async_hooks` and `crypto` of Node.js, so a runtime without them can't run it.
+
+## Work on it
+
+`npm test` runs the contracts of `@chat-adapter/tests` and our own tests, against a stand-in that holds each call to the description of the API. `npm run example` starts the bot of `examples/`. `npm run live` sends to the sandbox's own addresses, with a sandbox key.
+
+## License
+
+MIT
