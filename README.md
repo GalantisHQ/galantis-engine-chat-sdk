@@ -72,7 +72,7 @@ createGalantisAdapter({ apiKey: async () => vault.read('galantis') })
 
 ## Platform setup
 
-1. Make an API key with full access in the console of [Galantis Engine](https://www.galantis.com/engine). A key that can only send can't read who wrote. Make it for this bot alone: with a key that an AI app has used through our MCP server, each answer waits until an owner or admin of your project says yes.
+1. Make an API key with full access in the console of [Galantis Engine](https://www.galantis.com/engine). A key that can only send can't read who wrote. Make it for this bot alone: with the key of an AI app, each answer waits until an owner or admin of your project says yes.
 2. Make a webhook endpoint for the event `message.received`, with the address of your route. Its secret is `GALANTIS_WEBHOOK_SECRET`.
 3. In production, use a state adapter that lasts, such as Redis. The adapter keeps there which messages it had, and what an answer needs to stay in its thread.
 
