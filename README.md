@@ -2,16 +2,18 @@
 
 # Galantis Engine for Chat SDK
 
-[![npm version](https://img.shields.io/npm/v/@galantis/chat-sdk-adapter?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/@galantis/chat-adapter-engine?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/chat-adapter-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
 
 [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
-The [Chat SDK](https://chat-sdk.dev/docs) adapter of [Galantis Engine](https://www.galantis.com/engine): your bot answers email and WhatsApp messages with one package and one key.
+The [Chat SDK](https://chat-sdk.dev/docs) adapter of [Galantis Engine](https://www.galantis.com/engine): your bot answers on WhatsApp and writes email, with one package and one key.
+
+Receiving email opens soon. What this page says about email that comes in holds from then on.
 
 ## Installation
 
 ```sh
-npm install @galantis/chat-sdk-adapter chat @chat-adapter/state-memory
+npm install @galantis/chat-adapter-engine chat @chat-adapter/state-memory
 ```
 
 ## Usage
@@ -19,7 +21,7 @@ npm install @galantis/chat-sdk-adapter chat @chat-adapter/state-memory
 ```ts
 import { Chat } from 'chat'
 import { createMemoryState } from '@chat-adapter/state-memory'
-import { createGalantisAdapter } from '@galantis/chat-sdk-adapter'
+import { createGalantisAdapter } from '@galantis/chat-adapter-engine'
 
 export const bot = new Chat({
   userName: 'support',
@@ -86,7 +88,7 @@ createGalantisAdapter({ apiKey: async () => vault.read('galantis') })
 | Menus, modals | No | No |
 | Streaming | Sent as one message at the end | Sent as one message at the end |
 | Files you send | Yes | No, an error says so |
-| Files you receive | Yes, `attachment.fetchData()` | No |
+| Files you receive | Opens soon: `attachment.fetchData()` | No |
 | Long answers | One email | Cut into messages of at most 4,096 characters |
 | Edit, delete, reactions | No: `NotImplementedError` | No: `NotImplementedError` |
 | Typing indicator | Does nothing | Does nothing |
@@ -127,7 +129,7 @@ When no clear answer comes from the API, the adapter makes the same call again w
 `thread.post` throws. `problemOf` gives the reason and what to do, in the words of Galantis Engine:
 
 ```ts
-import { problemOf } from '@galantis/chat-sdk-adapter'
+import { problemOf } from '@galantis/chat-adapter-engine'
 
 try {
   await thread.post(answer)

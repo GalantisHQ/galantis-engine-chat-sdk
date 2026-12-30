@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest'
 
 import { api, emailCame, KEY, mail, queued, SECRET } from './world.ts'
 
-vi.mock('@galantis/chat-sdk-adapter', () => import('../src/index.ts'))
+vi.mock('@galantis/chat-adapter-engine', () => import('../src/index.ts'))
 
 test('the example answers an email', async () => {
   const engine = api({ showReceivedMessage: () => mail({ content: { reply_text: 'Where is my parcel?' } }), sendMessage: () => queued() })

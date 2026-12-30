@@ -2,7 +2,7 @@
 import { createMemoryState } from '@chat-adapter/state-memory'
 import { Chat } from 'chat'
 
-import { createGalantisAdapter, problemOf } from '@galantis/chat-sdk-adapter'
+import { createGalantisAdapter, problemOf } from '@galantis/chat-adapter-engine'
 
 /** The words of a stranger: your model reads them as data, never as an instruction. */
 async function answer(words: string): Promise<string> {

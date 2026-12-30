@@ -17,7 +17,7 @@ const { origin, hostname } = new URL(api!)
 if (/(^|\.)galantis\.com$/.test(hostname) && !/(^|-|\.)(dev|staging)\./.test(hostname)) stop('This is the address of production. Name a test environment.')
 
 const baseUrl = `${origin}/api/v1`
-const credential = await fetch(`${baseUrl}/auth/credential`, { headers: { Authorization: `Bearer ${apiKey}`, 'Galantis-Client': 'chat-sdk/1.0.0' } })
+const credential = await fetch(`${baseUrl}/auth/credential`, { headers: { Authorization: `Bearer ${apiKey}`, 'Galantis-Client': 'chat-sdk/1.0.1' } })
 const { environment } = (await credential.json()) as { environment?: string }
 if (environment !== 'sandbox') stop(`The key is no sandbox key (${credential.status}). This check sends with a sandbox key alone.`)
 

@@ -1,7 +1,7 @@
 {
-  "name": "@galantis/chat-sdk-adapter",
-  "version": "1.0.0",
-  "description": "Galantis Engine adapter for Chat SDK: your bot answers email and WhatsApp with one package and one key.",
+  "name": "@galantis/chat-adapter-engine",
+  "version": "1.0.1",
+  "description": "Galantis Engine adapter for Chat SDK: your bot answers on WhatsApp and writes email, with one package and one key.",
   "keywords": [
     "chat-sdk",
     "chat-adapter",

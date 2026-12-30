@@ -45,7 +45,7 @@ export function api(answers: Record<string, (call: Call, times: number) => Answe
         .map(([key, each]) => [key, each, path.match(new RegExp(`^${each.path.replace(/\{\w+\}/g, '([^/]+)')}$`))] as const)
         .find(([, , found]) => found) ?? [undefined, {} as Json, null]
       if (!name) throw new Error(`No operation ${init.method} ${path}`)
-      if (headers.get('Galantis-Client') !== 'chat-sdk/1.0.0') throw new Error(`${name} without Galantis-Client`)
+      if (headers.get('Galantis-Client') !== 'chat-sdk/1.0.1') throw new Error(`${name} without Galantis-Client`)
       const key = headers.get('Idempotency-Key')
       if (name === 'sendMessage' && !/^[\x21-\x7e]{8,128}$/.test(key ?? '')) throw new Error(`Key: ${key}`)
       const body = init.body ? JSON.parse(init.body as string) : undefined

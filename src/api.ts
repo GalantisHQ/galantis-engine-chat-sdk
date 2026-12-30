@@ -10,7 +10,7 @@ import {
 } from '@chat-adapter/shared'
 
 export const NAME = 'galantis'
-export const VERSION = '1.0.0'
+export const VERSION = '1.0.1'
 const API = 'https://api.engine.galantis.com/api/v1'
 
 /** A secret, or a function that gives it. A function is asked again for each call. */
