@@ -10,15 +10,18 @@
     "ai-agent",
     "email",
     "whatsapp",
-    "galantis"
+    "galantis",
+    "email-api",
+    "transactional-email",
+    "galantis-engine"
   ],
-  "homepage": "https://github.com/GalantisHQ/chat-sdk-galantis#readme",
+  "homepage": "https://github.com/GalantisHQ/galantis-engine-chat-sdk#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GalantisHQ/chat-sdk-galantis.git"
+    "url": "git+https://github.com/GalantisHQ/galantis-engine-chat-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/GalantisHQ/chat-sdk-galantis/issues",
+    "url": "https://github.com/GalantisHQ/galantis-engine-chat-sdk/issues",
     "email": "support@galantis.com"
   },
   "license": "MIT",

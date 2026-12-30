@@ -1,9 +1,12 @@
-# @galantis/chat-sdk-adapter
+[![Galantis Engine for Chat SDK](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-chat-sdk/main/.github/cover.png)](https://www.galantis.com/engine)
 
-[![npm version](https://img.shields.io/npm/v/@galantis/chat-sdk-adapter)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter)
-[![npm downloads](https://img.shields.io/npm/dm/@galantis/chat-sdk-adapter)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter)
+# Galantis Engine for Chat SDK
 
-[Galantis Engine](https://www.galantis.com/engine) adapter for [Chat SDK](https://chat-sdk.dev/docs). Your bot answers email and WhatsApp with one package and one key.
+[![npm version](https://img.shields.io/npm/v/@galantis/chat-sdk-adapter?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/chat-sdk-adapter) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+
+[Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
+
+The [Chat SDK](https://chat-sdk.dev/docs) adapter of [Galantis Engine](https://www.galantis.com/engine): your bot answers email and WhatsApp messages with one package and one key.
 
 ## Installation
 
@@ -153,6 +156,12 @@ On Node.js 22.12 and later. The adapter checks a webhook with Web Crypto. Files 
 
 `npm test` runs the contracts of `@chat-adapter/tests` and our own tests, against a stand-in that holds each call to the description of the API. `npm run example` starts the bot of `examples/`. `npm run live` sends to the sandbox's own addresses, with a sandbox key.
 
+## Documentation and help
+
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-chat-sdk/issues)
+
 ## License
 
-MIT
+[MIT](LICENSE). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. Chat SDK is made by Vercel. This package is made by Galantis.
