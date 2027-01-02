@@ -45,6 +45,20 @@ export const POST = (request: Request) =>
   bot.webhooks.galantis(request, { waitUntil: (task) => after(() => task) })
 ```
 
+## Test it on your own machine
+
+```bash
+npx mocksend run --webhook http://localhost:3000/api/webhooks/galantis -- npm run dev
+```
+
+In another terminal, write to your bot as a customer:
+
+```bash
+npx mocksend write +32470000000 "Where is my order?"
+```
+
+Your bot answers in [Mocksend by Galantis Engine](https://github.com/GalantisHQ/galantis-engine-mocksend), and nobody gets it. It needs no key and no secret: the command gives your bot both. You read the chat at http://127.0.0.1:4800.
+
 ## Environment variables
 
 | Variable | Required | Description |
